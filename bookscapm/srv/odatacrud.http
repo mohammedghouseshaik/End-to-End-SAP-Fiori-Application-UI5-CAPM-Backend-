@@ -1,0 +1,19 @@
+GET http://localhost:4004/odata/v4/library-srv/
+
+###
+GET  http://localhost:4004/odata/v4/library-srv/BookSet("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa)
+
+###
+GET http://localhost:4004/odata/v4/library-srv/BookSet
+
+###
+POST http://localhost:4004/odata/v4/library-srv/BookSet
+Content-Type: application/json
+
+{
+  "title": "Design Patterns",
+  "author": "Erich Gamma",
+  "price": 45.5,
+  "publishedDate": "1994-10-31T00:00:00Z",
+  "digitalCopy": true
+}

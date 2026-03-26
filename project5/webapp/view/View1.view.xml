@@ -1,0 +1,80 @@
+<mvc:View
+    controllerName="project5.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m">
+    <Page title="Northwind Products">
+        <headerContent>
+            <Button text="Go to View 2" press=".onNavToView2"/>
+        </headerContent>
+        <content>
+            <VBox>
+                <Input value="Enter Text Here" width="200px"/>
+                <f:SimpleForm
+                    id="SimpleFormDisplay354"
+                    editable="false"
+                    layout="ResponsiveGridLayout"
+                    title="First Product Details"
+                    labelSpanXL="3"
+                    labelSpanL="3"
+                    labelSpanM="3"
+                    labelSpanS="12"
+                    adjustLabelSpan="false"
+                    emptySpanXL="4"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    emptySpanS="0"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false"
+                    binding="{products>/0}">
+                    <f:content>
+                        <Label text="Product ID"/>
+                        <Text text="{products>ProductID}"/>
+                        <Label text="Product Name"/>
+                        <Text text="{products>ProductName}"/>
+                        <Label text="Unit Price"/>
+                        <Text text="{products>UnitPrice}"/>
+                        <Label text="Units In Stock"/>
+                        <Text text="{products>UnitsInStock}"/>
+                    </f:content>
+                </f:SimpleForm>
+                <Table items="{products>/}">
+                    <columns>
+                        <Column><Text text="Product ID"/></Column>
+                        <Column><Text text="Product Name"/></Column>
+                        <Column><Text text="Supplier ID"/></Column>
+                        <Column><Text text="Category ID"/></Column>
+                        <Column><Text text="Quantity Per Unit"/></Column>
+                        <Column><Text text="Unit Price"/></Column>
+                        <Column><Text text="Units In Stock"/></Column>
+                        <Column><Text text="Units On Order"/></Column>
+                        <Column><Text text="Reorder Level"/></Column>
+                        <Column><Text text="Discontinued"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{products>ProductID}"/>
+                                <Text text="{products>ProductName}"/>
+                                <Text text="{products>SupplierID}"/>
+                                <Text text="{products>CategoryID}"/>
+                                <Text text="{products>QuantityPerUnit}"/>
+                                <ObjectStatus
+                                    class="sapUiSmallMarginBottom"
+                                    text="{products>UnitPrice}"
+                                    icon="sap-icon://Error"
+                                    state="{= ${products>UnitPrice} > 50 ? 'Error' : 'Success'}"/>
+                                <Text text="{products>UnitsInStock}"/>
+                                <Text text="{products>UnitsOnOrder}"/>
+                                <Text text="{products>ReorderLevel}"/>
+                                <Text text="{products>Discontinued}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,15 @@
+<mvc:View
+    controllerName="project5.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page title="View 2"
+          showNavButton="true"
+          navButtonPress=".onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Title text="This is View 2"/>
+                <Text text="You navigated here from View 1"/>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

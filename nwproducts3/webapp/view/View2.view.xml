@@ -1,0 +1,15 @@
+<mvc:View
+    controllerName="nwproducts3.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page title="Product Details">
+        <content>
+            <Text text="View 2 - Coming Soon" />
+        </content>
+        <footer>
+            <OverflowToolbar>
+                <Button text="Back" press=".onNavBack" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
