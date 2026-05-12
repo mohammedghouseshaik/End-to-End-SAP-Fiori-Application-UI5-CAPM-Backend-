@@ -1,17 +1,8 @@
-namespace relationshipdemo.db;
+using { relationshipdemo.db as rel } from '../db/so';
 
-entity Header {
-    key ID          : UUID;
-    description     : String;
+service relationshipdemo {
 
-    item_details    : Composition of many Items
-                      on item_details.header = $self;
-}
+  entity HeaderSet as projection on rel.Header;
+  entity ItemSet   as projection on rel.Items;
 
-entity Items {
-    key ID          : UUID;
-    header          : Association to Header;
-
-    product         : String;
-    quantity        : Integer;
 }

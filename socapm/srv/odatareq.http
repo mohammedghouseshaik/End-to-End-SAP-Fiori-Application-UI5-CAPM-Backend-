@@ -1,5 +1,12 @@
-GET http://localhost:4004/odata/v4/sosrv/SOset
+GET http://localhost:4004/odata/v4/library-srv/BooksSet
 
 ###
-POST http://localhost:4004/odata/v4/sosrv/SOset
- 
+POST http://localhost:4004/odata/v4/library-srv/BooksSet
+Content-Type: application/json
+
+{
+  "title": "Sample Book",
+  "author": "Sample Author",
+  "stock": 10,
+  "price": 29.99
+}

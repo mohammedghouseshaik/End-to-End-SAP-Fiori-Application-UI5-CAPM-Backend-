@@ -64,7 +64,7 @@
                                 <ObjectStatus
                                     class="sapUiSmallMarginBottom"
                                     text="{products>UnitPrice}"
-                                    icon="sap-icon://Error"
+                                    icon="{= ${products>UnitPrice} > 50 ? 'sap-icon://error' : 'sap-icon://accept'}"
                                     state="{= ${products>UnitPrice} > 50 ? 'Error' : 'Success'}"/>
                                 <Text text="{products>UnitsInStock}"/>
                                 <Text text="{products>UnitsOnOrder}"/>

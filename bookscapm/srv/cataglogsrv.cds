@@ -1,6 +1,7 @@
-using { db.books as mybook} from '../db/booksdatamodel';
+using { bookscapm.db as db } from '../db/booksdatamodel';
 
 service LibrarySrv {
 
-    entity BookSet as projection on mybook.books
+  entity BookSet as projection on db.Books;
+
 }

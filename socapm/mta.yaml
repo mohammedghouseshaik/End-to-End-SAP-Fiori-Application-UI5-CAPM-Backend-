@@ -1,0 +1,154 @@
+_schema-version: 3.3.0
+ID: socapm
+description: A simple CAP project.
+version: 1.0.0
+
+modules:
+
+# ------------------ SRV ------------------
+- name: socapm-srv
+  type: nodejs
+  path: gen/srv
+  requires:
+    - name: socapm-db
+  provides:
+    - name: srv-api
+      properties:
+        srv-url: ${default-url}
+  parameters:
+    buildpack: nodejs_buildpack
+    instances: 1
+  build-parameters:
+    builder: npm-ci
+
+# ------------------ DB DEPLOYER ------------------
+- name: socapm-db-deployer
+  type: hdb
+  path: gen/db
+  requires:
+    - name: socapm-db
+  parameters:
+    buildpack: nodejs_buildpack
+
+# ------------------ DESTINATION ------------------
+- name: socapm-destination-content
+  type: com.sap.application.content
+  requires:
+    - name: socapm-destination-service
+      parameters:
+        content-target: true
+    - name: socapm_html_repo_host
+      parameters:
+        service-key:
+          name: socapm_html_repo_host-key
+    - name: uaa_socapm
+      parameters:
+        service-key:
+          name: uaa_socapm-key
+  parameters:
+    content:
+      instance:
+        destinations:
+          - Name: socapmapprouter_socapm_html_repo_host
+            ServiceInstanceName: socapm-html5-app-host-service
+            ServiceKeyName: socapm_html_repo_host-key
+            sap.cloud.service: socapmapprouter
+          - Authentication: OAuth2UserTokenExchange
+            Name: socapmapprouter_uaa_socapm
+            ServiceInstanceName: socapm-xsuaa-service
+            ServiceKeyName: uaa_socapm-key
+            sap.cloud.service: socapmapprouter
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+
+# ------------------ APP CONTENT ------------------
+- name: socapm-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+    - name: socapm_html_repo_host
+      parameters:
+        content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+      - artifacts:
+          - socampmui.zip
+        name: socampmui
+        target-path: resources/
+
+# ------------------ HTML5 APP ------------------
+- name: socampmui
+  type: html5
+  path: app/socampmui
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+      - npm install
+      - npm run build:cf
+    supported-platforms: []
+
+# ------------------ RESOURCES ------------------
+resources:
+
+- name: socapm-db
+  type: com.sap.xs.hdi-container
+  parameters:
+    service: hana
+    service-plan: hdi-shared
+
+- name: socapm-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+            - Authentication: NoAuthentication
+              Name: ui5
+              ProxyType: Internet
+              Type: HTTP
+              URL: https://ui5.sap.com
+            - Authentication: NoAuthentication
+              HTML5.DynamicDestination: true
+              HTML5.ForwardAuthToken: true
+              Name: srv-api
+              ProxyType: Internet
+              Type: HTTP
+              URL: ~{srv-api/srv-url}
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: socapm-destination-service
+    service-plan: lite
+  requires:
+    - name: srv-api
+
+- name: socapm_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: socapm-html5-app-host-service
+    service-plan: app-host
+
+- name: uaa_socapm
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: socapm-xsuaa-service
+    service-plan: application
+
+# ------------------ GLOBAL ------------------
+parameters:
+  enable-parallel-deployments: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production

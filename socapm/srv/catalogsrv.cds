@@ -1,5 +1,7 @@
-using { SO } from '../db/so';
+using { sodemo.db.Books as mybook } from '../db/so';
 
-service sosrv {
-  entity SOset as projection on SO;
+service LibrarySrv {
+
+  entity BooksSet as projection on mybook;
+
 }

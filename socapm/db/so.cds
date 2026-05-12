@@ -1,7 +1,9 @@
 namespace sodemo.db;
-using {managed} from '@sap/cds/common';
 
-entity SO : managed{
-  customer  : String;
-  amount    : Decimal(10,2);
+entity Books {
+  key ID    : UUID;
+  title     : String(100);
+  author    : String(100);
+  stock     : Integer;
+  price     : Decimal(9,2);
 }
